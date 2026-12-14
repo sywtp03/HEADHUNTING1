@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 수정</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/community-edit.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container">
+    <h2>게시글 수정</h2>
+
+    <!--
+        action="/community/update" — POST /community/update 로 폼 전송
+        기존 데이터가 input에 미리 채워진 상태로 시작됨
+        게시글 번호(communityId)는 화면에 보이지 않게 hidden으로 같이 전달
+    -->
+    <form class="write-form" th:action="@{/community/update}" method="post">
+        <input type="hidden" name="communityId" th:value="${community.communityId}">
+
+        <div class="form-group">
+            <label for="title">제목</label>
+            <!--
+                value="..." — 기존 제목이 미리 채워짐
+                Thymeleaf: th:value="${community.title}"
+            -->
+            <input type="text"
+                   id="title"
+                   name="title"
+                   th:value="${community.title}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="content">내용</label>
+            <!--
+                기존 내용이 미리 채워짐
+                Thymeleaf: th:text="${community.content}"
+                (textarea는 value 속성이 아닌 태그 안 텍스트로 값 설정)
+            -->
+            <textarea id="content"
+                      name="content"
+                      rows="14"
+					  th:text="${community.content}"
+                      required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">수정 완료</button>
+            <!--
+                취소 시 해당 게시글 상세보기로 돌아감
+                Thymeleaf: th:href="@{/community/detail/{id}(id=${community.communityId})}"
+            -->
+            <a th:href="@{/community/detail/{id}(id=${community.communityId})}" class="btn btn-secondary">취소</a>
+        </div>
+
+    </form>
+</div>
+</body>
+</html>

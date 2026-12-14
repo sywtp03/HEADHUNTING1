@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>채용공고 수정</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/jobs-edit.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container">
+    <h2>채용공고 수정</h2>
+
+    <!--
+        action="/jobs/update" — POST /jobs/update 로 폼 전송
+        기존 데이터가 input에 미리 채워진 상태로 시작됨 / 공고 번호(jobId)는 hidden으로 전달
+    -->
+    <form class="write-form" th:action="@{/jobs/update}" method="post">
+        <input type="hidden" name="jobId" th:value="${job.jobId}">
+
+        <div class="form-group">
+            <label for="title">공고 제목 *</label>
+            <input type="text" id="title" name="title" placeholder="공고 제목을 입력하세요" th:value="${job.title}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="companyName">회사명</label>
+            <!-- name 속성이 없으므로 전송되지 않음 : 화면에 표시만 (서버가 세션의 기업명을 사용) -->
+            <input type="text" id="companyName" th:value="${job.companyName}" readonly>
+            <p class="hint">로그인한 기업회원 정보로 자동 반영</p>
+        </div>
+
+        <div class="form-group">
+            <label for="jobPosition">모집 직무 *</label>
+            <input type="text" id="jobPosition" name="jobPosition" placeholder="예) 프론트엔드 개발" th:value="${job.jobPosition}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="employmentType">고용 형태 *</label>
+            <select id="employmentType" name="employmentType" required>
+                <option value="">선택하세요</option>
+                <option th:selected="${job.employmentType == '정규직'}">정규직</option>
+                <option th:selected="${job.employmentType == '계약직'}">계약직</option>
+                <option th:selected="${job.employmentType == '인턴'}">인턴</option>
+                <option th:selected="${job.employmentType == '프리랜서'}">프리랜서</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="career">경력 조건 *</label>
+            <select id="career" name="career" required>
+                <option value="">선택하세요</option>
+                <option th:selected="${job.career == '신입'}">신입</option>
+                <option th:selected="${job.career == '경력'}">경력</option>
+                <option th:selected="${job.career == '경력 무관'}">경력 무관</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="education">학력 조건 *</label>
+            <select id="education" name="education" required>
+                <option value="">선택하세요</option>
+                <option th:selected="${job.education == '학력 무관'}">학력 무관</option>
+                <option th:selected="${job.education == '고졸'}">고졸</option>
+                <option th:selected="${job.education == '전문대졸'}">전문대졸</option>
+                <option th:selected="${job.education == '대졸'}">대졸</option>
+                <option th:selected="${job.education == '석사 이상'}">석사 이상</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="location">근무 지역 *</label>
+            <input type="text" id="location" name="location" placeholder="예) 서울 강남구" th:value="${job.location}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="salary">급여</label>
+            <input type="text" id="salary" name="salary" placeholder="예) 4,000 ~ 5,500만원 / 협의" th:value="${job.salary}">
+        </div>
+
+        <div class="form-group">
+            <label for="deadline">모집 마감일 *</label>
+            <input type="date" id="deadline" name="deadline" th:value="${job.deadline}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="content">상세 내용 *</label>
+            <textarea id="content" name="content" rows="14" placeholder="상세 내용을 입력하세요" th:text="${job.content}" required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">수정 완료</button>
+            <a th:href="@{/jobs/detail/{id}(id=${job.jobId})}" class="btn btn-secondary">취소</a>
+        </div>
+
+    </form>
+</div>
+</body>
+</html>

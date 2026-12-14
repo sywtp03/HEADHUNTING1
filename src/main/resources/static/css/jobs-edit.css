@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════
+   jobs-edit.css — 채용공고 수정 전용 스타일
+   공통 스타일은 common.css 에서 로드
+   ══════════════════════════════════════════ */
+
+/* ── 컨테이너 ──────────────────────────── */
+.container {
+    width: 900px;
+    margin: 36px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #dddddd;
+}
+
+h2 { font-size: 20px; margin-bottom: 18px; }
+
+/* ── 작성 폼 ───────────────────────────── */
+.write-form .form-group { margin-bottom: 16px; }
+
+.write-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.write-form input[type="text"],
+.write-form input[type="date"],
+.write-form select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.write-form input[readonly] { background-color: #f0f0f0; color: #777777; }
+
+.write-form textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #cccccc;
+    resize: vertical;
+}
+
+.write-form .hint { font-size: 12px; color: #888888; margin-top: 4px; }
+
+.form-actions { margin-top: 10px; display: flex; gap: 8px; }

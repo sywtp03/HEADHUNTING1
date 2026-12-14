@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace : 이 XML과 연결할 Mapper 인터페이스의 경로 -->
+<mapper namespace="com.example.headhunting.mapper.MemberMapper">
+	<!-- 회원 가입 : 개인회원은 기업 관련 컬럼(COMPANY_NAME 등)이 null로 들어감 -->
+	<insert id="insertMember">
+		INSERT INTO MEMBER(MEMBER_ID, LOGIN_ID, PASSWORD, MEMBER_TYPE, EMAIL, NAME, PHONE,
+						   COMPANY_NAME, BIZ_NUMBER, COMPANY_ADDRESS)
+		VALUES(SEQ_MEMBER.NEXTVAL, #{loginId}, #{password}, #{memberType}, #{email}, #{name}, #{phone},
+			   #{companyName}, #{businessNo}, #{companyAddress})
+	</insert>
+
+	<!--
+		아이디 중복 확인
+		COUNT(*) : 조건에 맞는 행의 개수
+		아이디가 존재하면 1, 없으면 0이 반환됨
+	-->
+	<select id="countByLoginId" resultType="int">
+		SELECT COUNT(*)
+		FROM MEMBER
+		WHERE LOGIN_ID = #{loginId}
+	</select>
+
+	<!-- 로그인 : 전달받은 아이디와 비밀번호가 일치하는 회원 조회
+		두 조건이 모두 맞는 행이 없으면 MyBatis가 null을 반환
+		-> Service에서 null 여부로 로그인 성공 및 실패를 판단
+		BIZ_NUMBER AS BUSINESS_NO : DB 컬럼명(BIZ_NUMBER)을 DTO 필드명(businessNo)에 맞춰 별칭 지정
+	-->
+	<select id="selectByLoginIdAndPwd" resultType="com.example.headhunting.dto.MemberDTO">
+	SELECT MEMBER_ID,
+		   LOGIN_ID,
+		   MEMBER_TYPE,
+		   EMAIL,
+		   NAME,
+		   PHONE,
+		   COMPANY_NAME,
+		   BIZ_NUMBER AS BUSINESS_NO,
+		   COMPANY_ADDRESS
+	FROM MEMBER
+	WHERE LOGIN_ID = #{loginId}
+		AND PASSWORD = #{pwd}
+	</select>
+
+</mapper>

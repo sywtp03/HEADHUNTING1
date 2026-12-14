@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.headhunting.mapper.JobPostMapper">
+	<!--
+		메인 「이 공고, 놓치지 마세요!」 : 가장 최근 등록한 공고 1건
+		안쪽 SELECT에서 최신순(JOB_ID DESC)으로 정렬한 뒤, 바깥에서 ROWNUM = 1 로 첫 번째 행만 가져옴
+		-> 공고가 없으면 null 반환
+		TO_CHAR(날짜, 'YYYY-MM-DD') : DATE 값을 화면에 바로 보여줄 수 있는 문자열로 변환
+	-->
+	<select id="selectLatest" resultType="com.example.headhunting.dto.JobPostDTO">
+		SELECT * FROM (
+			SELECT JOB_ID,
+				   MEMBER_ID,
+				   TITLE,
+				   COMPANY_NAME,
+				   JOB_POSITION,
+				   EMPLOYMENT_TYPE,
+				   CAREER,
+				   EDUCATION,
+				   LOCATION,
+				   SALARY,
+				   TO_CHAR(DEADLINE, 'YYYY-MM-DD') AS DEADLINE,
+				   CONTENT,
+				   TO_CHAR(CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT
+			FROM JOB_POST
+			ORDER BY JOB_ID DESC
+		)
+		WHERE ROWNUM = 1
+	</select>
+
+	<!-- 공고 상세 조회 -->
+	<select id="selectById" resultType="com.example.headhunting.dto.JobPostDTO">
+		SELECT JOB_ID,
+			   MEMBER_ID,
+			   TITLE,
+			   COMPANY_NAME,
+			   JOB_POSITION,
+			   EMPLOYMENT_TYPE,
+			   CAREER,
+			   EDUCATION,
+			   LOCATION,
+			   SALARY,
+			   TO_CHAR(DEADLINE, 'YYYY-MM-DD') AS DEADLINE,
+			   CONTENT,
+			   TO_CHAR(CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT
+		FROM JOB_POST
+		WHERE JOB_ID = #{jobId}
+	</select>
+
+	<!--
+		공고 등록 : MEMBER_ID, COMPANY_NAME 은 화면 입력이 아니라 세션(로그인 기업회원)에서 가져옴
+		TO_DATE(문자열, 'YYYY-MM-DD') : 화면에서 받은 문자열(2026-12-31)을 DATE 값으로 변환
+	-->
+	<insert id="insertJobPost">
+		INSERT INTO JOB_POST(JOB_ID, MEMBER_ID, TITLE, COMPANY_NAME, JOB_POSITION, EMPLOYMENT_TYPE,
+							 CAREER, EDUCATION, LOCATION, SALARY, DEADLINE, CONTENT)
+		VALUES(SEQ_JOB_POST.NEXTVAL, #{memberId}, #{title}, #{companyName}, #{jobPosition}, #{employmentType},
+			   #{career}, #{education}, #{location}, #{salary}, TO_DATE(#{deadline}, 'YYYY-MM-DD'), #{content})
+	</insert>
+
+	<!-- 공고 수정 : 작성자(MEMBER_ID)와 회사명은 바꾸지 않음 -->
+	<update id="updateJobPost">
+		UPDATE JOB_POST
+			SET TITLE = #{title},
+				JOB_POSITION = #{jobPosition},
+				EMPLOYMENT_TYPE = #{employmentType},
+				CAREER = #{career},
+				EDUCATION = #{education},
+				LOCATION = #{location},
+				SALARY = #{salary},
+				DEADLINE = TO_DATE(#{deadline}, 'YYYY-MM-DD'),
+				CONTENT = #{content}
+			WHERE JOB_ID = #{jobId}
+	</update>
+
+	<!-- 공고 삭제 -->
+	<delete id="deleteJobPost">
+		DELETE FROM JOB_POST
+		WHERE JOB_ID = #{jobId}
+	</delete>
+
+</mapper>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ===== 네비게이션 바 ===== -->
+
+<!--
+	th:fragment="nav" - 이 태그에 이름을 붙여 다른 HTML에서 불러다 쓸 수 있게 함
+	다른 파일에서 th:replace="~{fragments/layout :: nav}"
+	 =>  fragments폴더의 layout.html의 nav
+-->
+<nav class="nav-bar" th:fragment="nav">
+    <a class="nav-title" th:href="@{/}"><img class="nav-logo" th:src="@{/images/logo.png}" alt="헤드헌팅"></a>
+    <div class="nav-menu">
+        <a th:href="@{/}">헤드헌팅</a>
+        <a th:href="@{/community/list}">커뮤니티</a>
+    </div>
+    <div class="nav-links">
+		<!-- 로그인 상태일 때 : 기업회원은 기업명, 개인회원은 이름을 표시 -->
+		<th:block th:if="${session.loginMember != null}">
+			<span class="nav-name" th:text="${session.loginMember.memberType == 'COMPANY' ? session.loginMember.companyName : session.loginMember.name}"></span>님 환영합니다
+			<!-- 로그아웃은 데이터(세션)를 바꾸는 요청이므로 링크(<a>)가 아니라 POST form 으로 전송 -->
+			<form th:action="@{/members/logout}" method="post" class="logout-form">
+				<button type="submit" class="btn btn-sm">로그아웃</button>
+			</form>
+		</th:block>
+		<!-- 비로그인 상태일 때 -->
+		<!-- th:unless 조건에 만족하지 않은 경우 실행-->
+		<th:block th:unless="${session.loginMember != null}">
+			<a th:href="@{/members/login}">로그인</a>
+			<a th:href="@{/members/join}">회원가입</a>
+		</th:block>
+    </div>
+</nav>
+
+</body>
+</html>

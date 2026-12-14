@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>헤드헌팅</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container">
+
+    <!-- ===== 서비스 소개 ===== -->
+    <div class="hero">
+        <h2>헤드헌팅 채용정보 · 커뮤니티 플랫폼</h2>
+        <p>기업과 인재를 잇는 채용정보와 커뮤니티를 한 곳에서 만나보세요</p>
+        <div class="hero-actions">
+            <a th:href="@{/community/list}" class="btn btn-secondary">커뮤니티 가기</a>
+            <!-- 기업회원(COMPANY)으로 로그인했을 때만 공고 등록 버튼 표시 -->
+            <a th:if="${session.loginMember != null and session.loginMember.memberType == 'COMPANY'}"
+               th:href="@{/jobs/write}" class="btn btn-primary">공고 등록</a>
+        </div>
+    </div>
+
+    <!-- ===== 이 공고, 놓치지 마세요! ===== -->
+    <h3 class="section-title">이 공고, 놓치지 마세요!</h3>
+
+    <!--
+        th:if="${job != null}" : 공고가 있을 때만 박스 표시
+        (HomeController에서 Model에 담아 전달한 job - 가장 최근 등록 공고 1건)
+        @{/jobs/detail/{id}(id=${job.jobId})} : job.jobId 가 5이면 -> /jobs/detail/5
+    -->
+    <a class="job-card" th:if="${job != null}"
+       th:href="@{/jobs/detail/{id}(id=${job.jobId})}">
+        <div class="job-title" th:text="${job.title}"></div>
+        <div class="job-company" th:text="${job.companyName}"></div>
+        <div class="job-meta"
+             th:text="${job.jobPosition + ' · ' + job.career + ' · ' + job.education + ' · ' + job.location}"></div>
+        <div class="job-meta">마감일 ~ <span th:text="${job.deadline}"></span></div>
+        <div class="job-more">상세 보기 →</div>
+    </a>
+
+    <!-- 공고가 없을 때 -->
+    <div class="no-data" th:unless="${job != null}">등록된 공고가 없습니다</div>
+
+</div>
+</body>
+</html>
