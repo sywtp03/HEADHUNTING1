@@ -34,7 +34,7 @@ public class CommunityController {
 					@RequestParam(name="keyword", defaultValue="") String keyword,
 					@RequestParam(name="page", defaultValue="1") int page) {
 
-		int size = 10; // 한 페이지에 표시할 게시글 수
+		int size = 15; // 한 페이지에 표시할 게시글 수
 		int offset = (page - 1) * size;  // OFFSET 계산
 //		(1페이지 : 0, 2페이지 : 10, 3페이지 : 20,...)
 
