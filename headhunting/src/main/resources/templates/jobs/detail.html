@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>채용공고 상세보기</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/jobs-detail.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container">
+
+    <!-- ===== 공고 본문 ===== -->
+    <div class="job-detail">
+        <h2 th:text="${job.title}"></h2>
+
+        <table class="job-info">
+            <tr>
+                <th>회사명</th><td th:text="${job.companyName}"></td>
+                <th>모집 마감일</th><td th:text="${job.deadline}"></td>
+            </tr>
+            <tr>
+                <th>모집 직무</th><td th:text="${job.jobPosition}"></td>
+                <th>고용 형태</th><td th:text="${job.employmentType}"></td>
+            </tr>
+            <tr>
+                <th>경력 조건</th><td th:text="${job.career}"></td>
+                <th>학력 조건</th><td th:text="${job.education}"></td>
+            </tr>
+            <tr>
+                <th>근무 지역</th><td th:text="${job.location}"></td>
+                <th>급여</th><td th:text="${job.salary}"></td>
+            </tr>
+        </table>
+
+        <!-- white-space: pre-wrap (CSS) 으로 입력한 줄바꿈이 그대로 보임 -->
+        <div class="job-content" th:text="${job.content}"></div>
+
+        <!-- 수정·삭제 버튼 — 공고를 등록한 기업회원 본인이 로그인한 경우에만 표시 -->
+		<!-- JobController에서 전달한 loginMemberId와 공고의 memberId비교 -->
+        <div class="job-actions"
+			th:if="${loginMemberId != null and loginMemberId == job.memberId}">
+            <a th:href="@{/jobs/edit/{id}(id=${job.jobId})}" class="btn btn-secondary">수정</a>
+            <!-- 삭제는 POST 방식 : form 안의 hidden 으로 공고 번호(jobId)를 전달 -->
+            <form th:action="@{/jobs/delete}"
+				  method="post" style="display: inline;"
+				  onsubmit="return confirm('정말 삭제하시겠습니까?')">
+				<input type="hidden" name="jobId" th:value="${job.jobId}">
+				<button type="submit" class="btn btn-danger">삭제</button>
+			</form>
+        </div>
+
+        <a th:href="@{/}" class="btn">메인으로</a>
+    </div>
+
+</div>
+</body>
+</html>

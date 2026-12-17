@@ -1,0 +1,40 @@
+/* ══════════════════════════════════════════
+   main.css — 메인(헤드헌팅) 전용 스타일
+   공통 스타일은 common.css 에서 로드
+   ══════════════════════════════════════════ */
+
+/* ── 컨테이너 ──────────────────────────── */
+.container {
+    width: 900px;
+    margin: 36px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #dddddd;
+}
+
+h2 { font-size: 20px; margin-bottom: 18px; }
+
+/* ── 서비스 소개 ───────────────────────── */
+.hero { text-align: center; padding: 20px 0 10px; }
+.hero h2 { border: none; font-size: 22px; }
+.hero p { color: #666666; margin-bottom: 14px; }
+.hero-actions { display: flex; gap: 8px; justify-content: center; }
+
+/* ── 이 공고, 놓치지 마세요! ───────────── */
+.section-title { font-size: 17px; margin: 26px 0 10px; border-bottom: 2px solid #333333; padding-bottom: 8px; }
+
+.job-card {
+    display: block;
+    border: 1px solid #dddddd;
+    padding: 22px 26px;
+    color: #333333;
+    text-decoration: none;
+}
+
+.job-card:hover { border-color: #4f46e5; background-color: #fafaff; }
+.job-title { font-size: 19px; font-weight: bold; margin-bottom: 4px; }
+.job-company { font-size: 15px; }
+.job-meta { color: #666666; font-size: 13px; margin-top: 2px; }
+.job-more { margin-top: 12px; font-weight: bold; color: #4f46e5; }
+
+.no-data { text-align: center; color: #888888; padding: 30px; border: 1px dashed #cccccc; }

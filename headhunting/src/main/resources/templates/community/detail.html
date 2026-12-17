@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>커뮤니티 - 상세보기</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/community-detail.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container">
+
+    <!-- ===== 게시글 본문 ===== -->
+    <div class="community-detail">
+        <h2 th:text="${community.title}"></h2>
+
+        <div class="community-meta">
+            <span>번호: <span th:text="${community.communityId}"></span></span>
+            <span>작성자: <strong th:text="${community.writerName}"></strong></span>
+            <span>조회수: <span th:text="${community.views}"></span></span>
+            <span>작성일: <span th:text="${community.createdAt}"></span></span>
+            <!-- 수정한 적이 있을 때만 수정일 표시 -->
+            <span th:if="${community.updatedAt != null}">수정일: <span th:text="${community.updatedAt}"></span></span>
+        </div>
+
+        <div class="community-content" th:text="${community.content}"></div>
+
+        <!-- 수정·삭제 버튼 — 작성자 본인이 로그인한 경우에만 표시 -->
+		<!-- CommunityController에서 전달한 loginMemberId와 게시글의 memberId비교 -->
+        <div class="community-actions"
+			th:if="${loginMemberId != null and loginMemberId == community.memberId}">
+            <a th:href="@{/community/edit/{id}(id=${community.communityId})}" class="btn btn-secondary">수정</a>
+            <!-- 삭제는 POST 방식 : form 안의 hidden 으로 게시글 번호(communityId)를 전달 -->
+            <form th:action="@{/community/delete}"
+				  method="post" style="display: inline;"
+				  onsubmit="return confirm('정말 삭제하시겠습니까?')">
+				<input type="hidden" name="communityId" th:value="${community.communityId}">
+				<button type="submit" class="btn btn-danger">삭제</button>
+			</form>
+        </div>
+
+        <a th:href="@{/community/list}" class="btn">목록으로</a>
+    </div>
+
+    <!-- 댓글 영역은 이번 프로젝트 범위에서 제외 -->
+
+</div>
+</body>
+</html>

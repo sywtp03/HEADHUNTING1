@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════
+   community-detail.css — 게시글 상세 전용 스타일
+   공통 스타일은 common.css 에서 로드
+   ══════════════════════════════════════════ */
+
+/* ── 컨테이너 ──────────────────────────── */
+.container {
+    width: 900px;
+    margin: 36px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #dddddd;
+}
+
+h2 { font-size: 20px; margin-bottom: 18px; }
+h3 { font-size: 16px; margin-bottom: 12px; }
+
+/* ── 게시글 본문 ───────────────────────── */
+.community-detail { margin-bottom: 30px; }
+
+.community-detail h2 {
+    font-size: 20px;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 12px;
+    margin-bottom: 0;
+}
+
+.community-meta {
+    font-size: 13px;
+    color: #666666;
+    border-bottom: 1px solid #dddddd;
+    padding: 10px 0;
+    margin-bottom: 0;
+}
+
+.community-meta span { margin-right: 20px; }
+
+.community-content {
+    padding: 20px 0;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    min-height: 120px;
+    border-bottom: 1px solid #dddddd;
+    margin-bottom: 14px;
+}
+
+.community-actions { margin-bottom: 10px; }
+.community-actions a,
+.community-actions button,
+.community-actions form { margin-right: 6px; }

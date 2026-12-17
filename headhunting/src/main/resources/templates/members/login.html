@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<!--
+	th:replace="~{fragments/layout :: nav}"
+	문법 : ~{파일경로 :: fragment 이름}
+	-> templates/fragments/layout.html 의 nav fragment를 이 자리에 통째로 삽입
+	-> 이 <nav> 태그 자체가 layout.html의 nav-bar 전체로 교체됨
+-->
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="container-sm">
+    <h2>로그인</h2>
+
+    <!-- 로그인 실패 시 오류 메시지 표시 -->
+    <div th:if="${error}" th:text="${error}" class="error-msg"></div>
+
+    <!--
+        action="/members/login" — POST /members/login 으로 폼 전송
+        method="post" — 비밀번호가 URL에 노출되지 않도록 반드시 POST 사용
+    -->
+    <form th:action="@{/members/login}" method="post">
+
+        <div class="form-group">
+            <label for="loginId">아이디</label>
+            <!--
+                name="loginId" — MemberController @RequestParam("loginId") 와 일치해야 함
+            -->
+            <input type="text"
+                   id="loginId"
+                   name="loginId"
+                   placeholder="아이디를 입력하세요"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="pwd">비밀번호</label>
+            <!--
+                name="pwd" — MemberController @RequestParam("pwd") 와 일치해야 함
+                type="password" — 입력 내용이 ●●●로 마스킹됨
+            -->
+            <input type="password"
+                   id="pwd"
+                   name="pwd"
+                   placeholder="비밀번호를 입력하세요"
+                   required>
+        </div>
+
+        <div class="form-footer">
+            <a th:href="@{/members/join}" class="btn btn-secondary">회원가입</a>
+            <button type="submit" class="btn btn-primary">로그인</button>
+        </div>
+
+    </form>
+</div>
+</body>
+</html>
