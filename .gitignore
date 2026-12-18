@@ -4,3 +4,4 @@ build
 bin
 .idea
 .env
+src/main/resources/application.properties
