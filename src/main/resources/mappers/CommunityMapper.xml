@@ -79,15 +79,15 @@
 	<!--게시글 추가 -->
 	<insert id="insertCommunity">
 		INSERT INTO COMMUNITY(COMMUNITY_ID, TITLE, CONTENT, MEMBER_ID)
-			VALUES(SEQ_COMMUNITY.NEXTVAL, #{title}, #{content}, #{memberId})
+			VALUES(nextval('SEQ_COMMUNITY'), #{title}, #{content}, #{memberId})
 	</insert>
 
-	<!--게시글 수정 : 제목과 내용만 변경, 수정일(UPDATED_AT)은 SYSDATE로 기록 -->
+	<!--게시글 수정 : 제목과 내용만 변경, 수정일(UPDATED_AT)은 CURRENT_TIMESTAMP로 기록 -->
 	<update id="updateCommunity">
 		UPDATE COMMUNITY
 			SET TITLE = #{title},
 				CONTENT = #{content},
-				UPDATED_AT = SYSDATE
+				UPDATED_AT = CURRENT_TIMESTAMP
 			WHERE COMMUNITY_ID = #{communityId}
 	</update>
 

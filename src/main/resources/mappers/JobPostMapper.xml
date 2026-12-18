@@ -11,8 +11,7 @@
 		TO_CHAR(날짜, 'YYYY-MM-DD') : DATE 값을 화면에 바로 보여줄 수 있는 문자열로 변환
 	-->
 	<select id="selectLatest" resultType="com.example.headhunting.dto.JobPostDTO">
-		SELECT * FROM (
-			SELECT JOB_ID,
+		SELECT JOB_ID,
 				   MEMBER_ID,
 				   TITLE,
 				   COMPANY_NAME,
@@ -27,8 +26,7 @@
 				   TO_CHAR(CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT
 			FROM JOB_POST
 			ORDER BY JOB_ID DESC
-		)
-		WHERE ROWNUM = 1
+                LIMIT 1
 	</select>
 
 	<!-- 공고 상세 조회 -->
@@ -57,7 +55,7 @@
 	<insert id="insertJobPost">
 		INSERT INTO JOB_POST(JOB_ID, MEMBER_ID, TITLE, COMPANY_NAME, JOB_POSITION, EMPLOYMENT_TYPE,
 							 CAREER, EDUCATION, LOCATION, SALARY, DEADLINE, CONTENT)
-		VALUES(SEQ_JOB_POST.NEXTVAL, #{memberId}, #{title}, #{companyName}, #{jobPosition}, #{employmentType},
+		VALUES(nextval('SEQ_JOB_POST'), #{memberId}, #{title}, #{companyName}, #{jobPosition}, #{employmentType},
 			   #{career}, #{education}, #{location}, #{salary}, TO_DATE(#{deadline}, 'YYYY-MM-DD'), #{content})
 	</insert>
 

@@ -9,7 +9,7 @@
 	<insert id="insertMember">
 		INSERT INTO MEMBER(MEMBER_ID, LOGIN_ID, PASSWORD, MEMBER_TYPE, EMAIL, NAME, PHONE,
 						   COMPANY_NAME, BIZ_NUMBER, COMPANY_ADDRESS)
-		VALUES(SEQ_MEMBER.NEXTVAL, #{loginId}, #{password}, #{memberType}, #{email}, #{name}, #{phone},
+		VALUES(nextval('SEQ_MEMBER'), #{loginId}, #{password}, #{memberType}, #{email}, #{name}, #{phone},
 			   #{companyName}, #{businessNo}, #{companyAddress})
 	</insert>
 
