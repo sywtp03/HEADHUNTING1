@@ -1,4 +1,3 @@
-
 plugins {
     id 'java'
     id 'org.springframework.boot' version '4.0.9'
@@ -21,19 +20,12 @@ repositories {
 dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-<<<<<<< HEAD
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-=======
-
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-
->>>>>>> a1dd58d (배포 설정 추가 (Dockerfile, config, gradle 수정))
     implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.0.1'
 
     // 비밀번호 암호화
     implementation 'org.springframework.security:spring-security-crypto'
 
-<<<<<<< HEAD
     // PostgreSQL 데이터베이스
     runtimeOnly 'org.postgresql:postgresql'
 
@@ -47,27 +39,6 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
-=======
-   // Oracle Database 21c XE
-runtimeOnly 'com.oracle.database.jdbc:ojdbc11:23.6.0.24.10'
-
-    compileOnly 'org.projectlombok:lombok'
-
-    annotationProcessor 'org.projectlombok:lombok'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-
-    testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:4.0.1'
-
-    testCompileOnly 'org.projectlombok:lombok'
-
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
-    testAnnotationProcessor 'org.projectlombok:lombok'
-
->>>>>>> a1dd58d (배포 설정 추가 (Dockerfile, config, gradle 수정))
 }
 
 tasks.named('test') {
