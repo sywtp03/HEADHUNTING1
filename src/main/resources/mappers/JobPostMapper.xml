@@ -71,13 +71,15 @@
 				SALARY = #{salary},
 				DEADLINE = TO_DATE(#{deadline}, 'YYYY-MM-DD'),
 				CONTENT = #{content}
-			WHERE JOB_ID = #{jobId}
+		WHERE JOB_ID = #{jobId}
+  AND MEMBER_ID = #{memberId}
 	</update>
 
 	<!-- 공고 삭제 -->
 	<delete id="deleteJobPost">
-		DELETE FROM JOB_POST
-		WHERE JOB_ID = #{jobId}
-	</delete>
+    DELETE FROM JOB_POST
+    WHERE JOB_ID = #{jobId}
+      AND MEMBER_ID = #{memberId}
+</delete>
 
 </mapper>
