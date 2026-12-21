@@ -152,26 +152,35 @@ public String update(JobPostDTO jobPostDTO, HttpSession session) {
 //	공고 삭제 POST /jobs/delete (로그인 + 작성자만)
 //	(1) 로그인 확인 -> (2) 작성자 확인 -> (3) 삭제 처리 -> (4) 메인으로 이동
 //	삭제는 GET이 아닌 POST(form)로 요청
-	@PostMapping("/delete")
-	public String delete(@RequestParam("jobId") int jobId, HttpSession session) {
-		MemberDTO loginMember = (MemberDTO)session.getAttribute("loginMember");
+@PostMapping("/delete")
+public String delete(@RequestParam("jobId") int jobId,
+                     HttpSession session) {
 
-//		1) 로그인 확인
-		if(loginMember == null) {
-			return "redirect:/members/login";
-		}
-//		2) 작성자 확인
-		JobPostDTO job = jobPostService.getJobPostById(jobId);
-		if(job == null) {
-			return "redirect:/";
-		}
-		if(job.getMemberId() != loginMember.getMemberId()) {
-			return "redirect:/jobs/detail/" + jobId;
-		}
-//		3) 삭제 실행
-		jobPostService.deleteJobPost(jobId);
-//		4) 삭제 완료 후 메인으로 이동
-		return "redirect:/";
-	}
+    MemberDTO loginMember =
+            (MemberDTO) session.getAttribute("loginMember");
+
+    if (loginMember == null) {
+        return "redirect:/members/login";
+    }
+
+    JobPostDTO job = jobPostService.getJobPostById(jobId);
+
+    if (job == null) {
+        return "redirect:/";
+    }
+
+    if (job.getMemberId() != loginMember.getMemberId()) {
+        return "redirect:/jobs/detail/" + jobId;
+    }
+
+    int result = jobPostService.deleteJobPost(
+            jobId, loginMember.getMemberId());
+
+    if (result != 1) {
+        return "redirect:/jobs/detail/" + jobId;
+    }
+
+    return "redirect:/";
+}
 
 }
