@@ -122,9 +122,14 @@ public String update(JobPostDTO jobPostDTO, HttpSession session) {
     MemberDTO loginMember =
             (MemberDTO) session.getAttribute("loginMember");
 
-    if (loginMember == null) {
-        return "redirect:/members/login";
-    }
+   if (loginMember == null) {
+    return "redirect:/members/login";
+}
+
+// 이 부분에 추가!
+if (!loginMember.isCompany()) {
+    return "redirect:/";
+}
 
     JobPostDTO job =
             jobPostService.getJobPostById(jobPostDTO.getJobId());
@@ -160,8 +165,13 @@ public String delete(@RequestParam("jobId") int jobId,
             (MemberDTO) session.getAttribute("loginMember");
 
     if (loginMember == null) {
-        return "redirect:/members/login";
-    }
+    return "redirect:/members/login";
+}
+
+// 이 부분에도 추가!
+if (!loginMember.isCompany()) {
+    return "redirect:/";
+}
 
     JobPostDTO job = jobPostService.getJobPostById(jobId);
 
