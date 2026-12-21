@@ -116,27 +116,38 @@ public class JobController {
 	}
 
 //	수정 처리 POST /jobs/update (폼의 hidden 으로 jobId 전달)
-	@PostMapping("/update")
-	public String update(JobPostDTO jobPostDTO, HttpSession session) {
-//		작성자 본인인지 서버가 한번 더 확인 (화면에서 막는 것만으로는 충분하지 않다)
-		MemberDTO loginMember = (MemberDTO)session.getAttribute("loginMember");
+@PostMapping("/update")
+public String update(JobPostDTO jobPostDTO, HttpSession session) {
 
-		if(loginMember == null) {
-			return "redirect:/members/login";
-		}
+    MemberDTO loginMember =
+            (MemberDTO) session.getAttribute("loginMember");
 
-		JobPostDTO job = jobPostService.getJobPostById(jobPostDTO.getJobId());
-		if(job == null) {
-			return "redirect:/";
-		}
-		if(job.getMemberId() != loginMember.getMemberId()) {
-			return "redirect:/jobs/detail/" + job.getJobId();
-		}
+    if (loginMember == null) {
+        return "redirect:/members/login";
+    }
 
-		jobPostService.updateJobPost(jobPostDTO);
-//		수정 완료 후 해당 공고 상세페이지로 이동
-		return "redirect:/jobs/detail/" + job.getJobId();
-	}
+    JobPostDTO job =
+            jobPostService.getJobPostById(jobPostDTO.getJobId());
+
+    if (job == null) {
+        return "redirect:/";
+    }
+
+    if (job.getMemberId() != loginMember.getMemberId()) {
+        return "redirect:/jobs/detail/" + job.getJobId();
+    }
+
+    // 작성자 번호는 브라우저가 아닌 로그인 세션에서 설정
+    jobPostDTO.setMemberId(loginMember.getMemberId());
+
+    int result = jobPostService.updateJobPost(jobPostDTO);
+
+    if (result != 1) {
+        return "redirect:/jobs/detail/" + job.getJobId();
+    }
+
+    return "redirect:/jobs/detail/" + job.getJobId();
+}
 
 //	공고 삭제 POST /jobs/delete (로그인 + 작성자만)
 //	(1) 로그인 확인 -> (2) 작성자 확인 -> (3) 삭제 처리 -> (4) 메인으로 이동
