@@ -103,7 +103,12 @@ public class JobController {
 		if(job == null) {
 			return "redirect:/";
 		}
+// 개인회원은 수정 페이지 접근 불가
+if (!loginMember.isCompany()) {
+    return "redirect:/";
+}
 
+		
 //		3) 작성자 확인 : 로그인 회원 번호와 공고 작성자 번호 비교
 //		다르면 수정 권한 없음 -> 상세보기로 돌려보냄
 		if(job.getMemberId() != loginMember.getMemberId()) {
