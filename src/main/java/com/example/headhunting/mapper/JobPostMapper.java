@@ -17,10 +17,13 @@ public interface JobPostMapper {
 //	공고 등록
 	void insertJobPost(JobPostDTO jobPostDTO);
 
-//	공고 수정 : 작성자와 회사명을 제외한 내용 수정
-	void updateJobPost(JobPostDTO jobPostDTO);
+// 공고 수정 : 수정된 행의 개수 반환
+int updateJobPost(JobPostDTO jobPostDTO);
 
-//	공고 삭제
-	void deleteJobPost(@Param("jobId") int jobId);
+// 공고 삭제 : 공고 번호와 작성자 번호 모두 확인
+int deleteJobPost(
+    @Param("jobId") int jobId,
+    @Param("memberId") int memberId
+);
 
 }
