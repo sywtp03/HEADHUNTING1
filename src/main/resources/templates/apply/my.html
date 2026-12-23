@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>내 지원내역</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>내 지원내역</h2>
+    <div class="msg-box" th:if="${msg}" th:text="${msg}"></div>
+    <table class="data-table">
+        <thead>
+            <tr><th>공고</th><th style="width:130px">회사</th><th style="width:170px">지원 이력서</th><th style="width:95px" class="center">지원일</th><th style="width:85px" class="center">상태</th><th style="width:70px" class="center">관리</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="a : ${applyList}">
+                <td><a th:href="@{/jobs/detail/{id}(id=${a.jobId})}" th:text="${a.jobTitle}"></a></td>
+                <td th:text="${a.companyName}"></td>
+                <td><a th:href="@{/resume/detail/{id}(id=${a.resumeId})}" th:text="${a.resumeTitle}"></a></td>
+                <td class="center" th:text="${a.appliedAt}"></td>
+                <td class="center"><span th:class="${a.status == '서류합격'} ? 'badge badge-ok' : (${a.status == '불합격'} ? 'badge badge-no' : 'badge badge-wait')" th:text="${a.status}"></span></td>
+                <td class="center">
+                    <form th:if="${a.status == '지원완료'}" th:action="@{/apply/cancel/{id}(id=${a.applyId})}" method="post" class="inline-form"
+                          onsubmit="return confirm('지원을 취소하시겠습니까?');">
+                        <button type="submit" class="btn btn-sm btn-danger">취소</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(applyList)}"><td colspan="6" class="no-data">지원한 공고가 없습니다.</td></tr>
+        </tbody>
+    </table>
+    <div class="form-actions">
+        <a th:href="@{/}" class="btn btn-primary">공고 보러 가기</a>
+        <a th:href="@{/resume/list}" class="btn">내 이력서</a>
+    </div>
+</div>
+</body>
+</html>

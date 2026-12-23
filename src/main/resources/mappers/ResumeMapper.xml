@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.headhunting.mapper.ResumeMapper">
+
+	<select id="selectByMember" resultType="com.example.headhunting.dto.ResumeDTO">
+		SELECT RESUME_ID, MEMBER_ID, TITLE, INTRO, DESIRED_JOB, DESIRED_SALARY, IS_PUBLIC,
+			   TO_CHAR(CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT
+		FROM RESUME
+		WHERE MEMBER_ID = #{memberId}
+		ORDER BY RESUME_ID DESC
+	</select>
+
+	<!-- 공개(Y)된 이력서만 조회 : 기업회원용 인재 목록 -->
+	<select id="selectPublic" resultType="com.example.headhunting.dto.ResumeDTO">
+		SELECT r.RESUME_ID, r.MEMBER_ID, r.TITLE, r.DESIRED_JOB, r.DESIRED_SALARY, r.IS_PUBLIC,
+			   TO_CHAR(r.CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT,
+			   m.NAME AS WRITER_NAME
+		FROM RESUME r
+		JOIN MEMBER m ON r.MEMBER_ID = m.MEMBER_ID
+		WHERE r.IS_PUBLIC = 'Y'
+		ORDER BY r.RESUME_ID DESC
+	</select>
+
+	<select id="selectById" resultType="com.example.headhunting.dto.ResumeDTO">
+		SELECT r.RESUME_ID, r.MEMBER_ID, r.TITLE, r.INTRO, r.DESIRED_JOB, r.DESIRED_SALARY, r.IS_PUBLIC,
+			   TO_CHAR(r.CREATED_AT, 'YYYY-MM-DD') AS CREATED_AT,
+			   m.NAME AS WRITER_NAME, m.EMAIL AS WRITER_EMAIL, m.PHONE AS WRITER_PHONE
+		FROM RESUME r
+		JOIN MEMBER m ON r.MEMBER_ID = m.MEMBER_ID
+		WHERE r.RESUME_ID = #{resumeId}
+	</select>
+
+	<insert id="insertResume">
+		INSERT INTO RESUME(RESUME_ID, MEMBER_ID, TITLE, INTRO, DESIRED_JOB, DESIRED_SALARY, IS_PUBLIC)
+		VALUES(nextval('SEQ_RESUME'), #{memberId}, #{title}, #{intro}, #{desiredJob}, #{desiredSalary}, #{isPublic})
+	</insert>
+
+	<update id="updateResume">
+		UPDATE RESUME
+		   SET TITLE = #{title},
+			   INTRO = #{intro},
+			   DESIRED_JOB = #{desiredJob},
+			   DESIRED_SALARY = #{desiredSalary},
+			   IS_PUBLIC = #{isPublic},
+			   UPDATED_AT = CURRENT_TIMESTAMP
+		 WHERE RESUME_ID = #{resumeId} AND MEMBER_ID = #{memberId}
+	</update>
+
+	<delete id="deleteResume">
+		DELETE FROM RESUME WHERE RESUME_ID = #{resumeId} AND MEMBER_ID = #{memberId}
+	</delete>
+</mapper>

@@ -14,6 +14,10 @@
     <div class="nav-menu">
         <a th:href="@{/}">헤드헌팅</a>
         <a th:href="@{/community/list}">커뮤니티</a>
+        <a th:if="${session.loginMember != null and session.loginMember.memberType == 'PERSONAL'}" th:href="@{/resume/list}">내 이력서</a>
+        <a th:if="${session.loginMember != null and session.loginMember.memberType == 'PERSONAL'}" th:href="@{/apply/my}">내 지원내역</a>
+        <a th:if="${session.loginMember != null and session.loginMember.memberType == 'COMPANY'}" th:href="@{/resume/public}">인재 이력서</a>
+        <a th:if="${session.loginMember != null and session.loginMember.memberType == 'COMPANY'}" th:href="@{/apply/manage}">지원자 관리</a>
     </div>
     <div class="nav-links">
 		<!-- 로그인 상태일 때 : 기업회원은 기업명, 개인회원은 이름을 표시 -->

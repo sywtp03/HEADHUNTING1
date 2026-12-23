@@ -6,6 +6,7 @@
     <link rel="icon" th:href="@{/images/favicon.svg}">
     <link rel="stylesheet" th:href="@{/css/common.css}">
     <link rel="stylesheet" th:href="@{/css/jobs-detail.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
 </head>
 <body>
 
@@ -57,6 +58,39 @@
 				<input type="hidden" name="jobId" th:value="${job.jobId}">
 				<button type="submit" class="btn btn-danger">삭제</button>
 			</form>
+        </div>
+
+        <!-- ===== 지원하기 (안내 메시지) ===== -->
+        <div class="msg-box" th:if="${msg}" th:text="${msg}"></div>
+
+        <!-- 비로그인 -->
+        <div class="apply-box" th:if="${session.loginMember == null}">
+            <p class="muted">지원하려면 <a th:href="@{/members/login}">로그인</a> 해 주세요.</p>
+        </div>
+
+        <!-- 개인회원 : 이력서를 골라 지원 -->
+        <div class="apply-box" th:if="${session.loginMember != null and session.loginMember.memberType == 'PERSONAL'}">
+            <h3>이 공고에 지원하기</h3>
+            <p class="muted" th:if="${closed}">모집이 마감된 공고입니다.</p>
+            <p th:if="${!closed and applied}">이미 지원한 공고입니다. <a th:href="@{/apply/my}">내 지원내역 보기</a></p>
+            <th:block th:if="${!closed and !applied}">
+                <p class="muted" th:if="${#lists.isEmpty(myResumes)}">지원하려면 먼저 이력서를 작성해 주세요.
+                    <a th:href="@{/resume/write}" class="btn btn-sm btn-primary">이력서 작성</a></p>
+                <form th:unless="${#lists.isEmpty(myResumes)}" th:action="@{/apply/{id}(id=${job.jobId})}" method="post"
+                      onsubmit="return confirm('선택한 이력서로 지원하시겠습니까?');">
+                    <select name="resumeId" required>
+                        <option value="">지원할 이력서 선택</option>
+                        <option th:each="r : ${myResumes}" th:value="${r.resumeId}" th:text="${r.title}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">지원하기</button>
+                </form>
+            </th:block>
+        </div>
+
+        <!-- 공고를 등록한 기업회원 : 지원자 보기 -->
+        <div class="apply-box" th:if="${applyCount != null}">
+            <p>지원자 <b th:text="${applyCount}">0</b>명
+               <a th:href="@{/apply/job/{id}(id=${job.jobId})}" class="btn btn-sm btn-primary">지원자 보기</a></p>
         </div>
 
         <a th:href="@{/}" class="btn">메인으로</a>

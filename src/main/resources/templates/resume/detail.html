@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>이력서 상세</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2 th:text="${resume.title}"></h2>
+    <table class="info-table">
+        <tr><th>이름</th><td th:text="${resume.writerName}"></td><th>작성일</th><td th:text="${resume.createdAt}"></td></tr>
+        <tr><th>희망 직무</th><td th:text="${resume.desiredJob}"></td><th>희망 연봉</th><td th:text="${resume.desiredSalary}"></td></tr>
+        <tr th:if="${owner}"><th>공개 여부</th><td colspan="3" th:text="${resume.isPublic == 'Y' ? '공개 (기업회원이 볼 수 있음)' : '비공개'}"></td></tr>
+    </table>
+    <!-- white-space: pre-wrap 으로 입력한 줄바꿈이 그대로 보임 -->
+    <div class="pre-wrap" th:text="${resume.intro}"></div>
+
+    <div class="form-actions">
+        <th:block th:if="${owner}">
+            <a th:href="@{/resume/edit/{id}(id=${resume.resumeId})}" class="btn btn-primary">수정</a>
+            <a th:href="@{/resume/list}" class="btn">목록</a>
+        </th:block>
+        <a th:unless="${owner}" th:href="@{/resume/public}" class="btn">인재 이력서 목록</a>
+        <a th:unless="${owner}" th:href="@{/apply/manage}" class="btn">지원자 관리</a>
+    </div>
+</div>
+</body>
+</html>

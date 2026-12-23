@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.headhunting.dto.JobPostDTO;
 import com.example.headhunting.dto.MemberDTO;
+import com.example.headhunting.service.ApplicationService;
 import com.example.headhunting.service.JobPostService;
+import com.example.headhunting.service.ResumeService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -22,6 +24,12 @@ public class JobController {
 
     @Autowired
     private JobPostService jobPostService;
+
+    @Autowired
+    private ApplicationService applicationService;
+
+    @Autowired
+    private ResumeService resumeService;
 
     // 채용공고 상세보기 GET /jobs/detail/1
     @GetMapping("/detail/{jobId}")
@@ -37,6 +45,9 @@ public class JobController {
 
         model.addAttribute("job", job);
 
+        // 마감 여부 (마감된 공고는 지원 불가)
+        model.addAttribute("closed", ApplicationService.isClosed(job.getDeadline()));
+
         // 로그인 회원의 번호를 화면에 전달
         if (session.getAttribute("loginMember") != null) {
             MemberDTO loginMember =
@@ -44,6 +55,18 @@ public class JobController {
 
             int loginMemberId = loginMember.getMemberId();
             model.addAttribute("loginMemberId", loginMemberId);
+
+            // 지원하기 영역에 필요한 정보 전달
+            if (loginMember.isCompany()) {
+                // 공고를 등록한 기업회원 : 지원자 수
+                if (loginMemberId == job.getMemberId()) {
+                    model.addAttribute("applyCount", applicationService.countByJob(jobId));
+                }
+            } else {
+                // 개인회원 : 내 이력서 목록, 이미 지원했는지 여부
+                model.addAttribute("myResumes", resumeService.getMyResumes(loginMemberId));
+                model.addAttribute("applied", applicationService.exists(jobId, loginMemberId));
+            }
         }
 
         return "jobs/detail";

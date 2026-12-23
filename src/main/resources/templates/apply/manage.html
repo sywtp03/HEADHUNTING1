@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>지원자 관리</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>지원자 관리</h2>
+    <div class="msg-box" th:if="${msg}" th:text="${msg}"></div>
+    <table class="data-table">
+        <thead>
+            <tr><th>내 공고</th><th style="width:110px" class="center">마감일</th><th style="width:90px" class="center">지원자</th><th style="width:110px" class="center">관리</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="j : ${jobList}">
+                <td><a th:href="@{/jobs/detail/{id}(id=${j.jobId})}" th:text="${j.jobTitle}"></a></td>
+                <td class="center" th:text="${j.deadline}"></td>
+                <td class="center"><b th:text="${j.applyCount}">0</b>명</td>
+                <td class="center"><a th:href="@{/apply/job/{id}(id=${j.jobId})}" class="btn btn-sm btn-primary">지원자 보기</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(jobList)}"><td colspan="4" class="no-data">등록한 공고가 없습니다.</td></tr>
+        </tbody>
+    </table>
+    <div class="form-actions">
+        <a th:href="@{/jobs/write}" class="btn btn-primary">공고 등록</a>
+        <a th:href="@{/resume/public}" class="btn">인재 이력서</a>
+    </div>
+</div>
+</body>
+</html>

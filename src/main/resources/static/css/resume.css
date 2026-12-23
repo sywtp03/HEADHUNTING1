@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════
+   resume.css — 이력서 · 지원 화면 공통 스타일
+   common.css 와 함께 사용
+   ══════════════════════════════════════════ */
+.container { width: 900px; margin: 36px auto; background-color: #ffffff; padding: 30px; border: 1px solid #dddddd; }
+h2 { font-size: 20px; margin-bottom: 18px; }
+h3 { font-size: 16px; margin-bottom: 10px; }
+
+/* 입력 폼 */
+.write-form .form-group { margin-bottom: 16px; }
+.write-form label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+.write-form input[type="text"], .write-form select {
+    width: 100%; padding: 8px 10px; font-size: 14px; font-family: inherit; border: 1px solid #cccccc; background: #fff; }
+.write-form textarea { width: 100%; padding: 10px; font-size: 14px; font-family: inherit; border: 1px solid #cccccc; resize: vertical; }
+.form-actions { margin-top: 10px; display: flex; gap: 8px; }
+
+/* 목록 표 */
+.data-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.data-table th, .data-table td { padding: 10px 12px; font-size: 14px; border: 1px solid #dddddd; text-align: left; }
+.data-table thead { background-color: #eeeeee; }
+.data-table a { color: #333333; text-decoration: none; }
+.data-table a:hover { text-decoration: underline; }
+.data-table .center { text-align: center; }
+.data-table .no-data { text-align: center; color: #888888; padding: 30px; }
+
+/* 상세 정보 표 */
+.info-table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+.info-table th, .info-table td { padding: 10px 12px; font-size: 14px; border: 1px solid #dddddd; text-align: left; }
+.info-table th { background-color: #eeeeee; width: 110px; }
+.pre-wrap { padding: 20px 0; font-size: 15px; line-height: 1.8; white-space: pre-wrap; min-height: 120px;
+            border-bottom: 1px solid #dddddd; margin-bottom: 14px; }
+
+/* 안내 · 오류 상자 */
+.msg-box   { background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; padding: 10px 14px; margin-bottom: 14px; }
+.error-box { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; margin-bottom: 14px; }
+.muted { color: #888888; }
+
+/* 상태 배지 */
+.badge { display: inline-block; padding: 2px 9px; font-size: 12px; border-radius: 10px; background: #e5e7eb; color: #374151; }
+.badge-ok   { background: #dcfce7; color: #166534; }
+.badge-no   { background: #fee2e2; color: #991b1b; }
+.badge-wait { background: #e0e7ff; color: #3730a3; }
+
+/* 공고 상세의 지원 영역 */
+.apply-box { border: 1px solid #dddddd; background: #fafafa; padding: 16px; margin: 14px 0; }
+.apply-box select { padding: 7px 10px; font-size: 14px; margin-right: 6px; min-width: 240px; font-family: inherit; }
+.inline-form { display: inline; }
+.inline-form select { padding: 3px 6px; font-size: 13px; font-family: inherit; }

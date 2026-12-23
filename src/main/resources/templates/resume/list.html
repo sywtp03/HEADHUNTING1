@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>내 이력서</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>내 이력서</h2>
+    <div class="msg-box" th:if="${msg}" th:text="${msg}"></div>
+
+    <table class="data-table">
+        <thead>
+            <tr><th>제목</th><th style="width:130px">희망 직무</th><th style="width:70px" class="center">공개</th><th style="width:100px" class="center">작성일</th><th style="width:130px" class="center">관리</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${resumeList}">
+                <td><a th:href="@{/resume/detail/{id}(id=${r.resumeId})}" th:text="${r.title}"></a></td>
+                <td th:text="${r.desiredJob}"></td>
+                <td class="center"><span th:class="${r.isPublic == 'Y'} ? 'badge badge-ok' : 'badge'" th:text="${r.isPublic == 'Y' ? '공개' : '비공개'}"></span></td>
+                <td class="center" th:text="${r.createdAt}"></td>
+                <td class="center">
+                    <a th:href="@{/resume/edit/{id}(id=${r.resumeId})}" class="btn btn-sm btn-secondary">수정</a>
+                    <form th:action="@{/resume/delete/{id}(id=${r.resumeId})}" method="post" class="inline-form"
+                          onsubmit="return confirm('이 이력서를 삭제하시겠습니까?');">
+                        <button type="submit" class="btn btn-sm btn-danger">삭제</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(resumeList)}"><td colspan="5" class="no-data">작성한 이력서가 없습니다.</td></tr>
+        </tbody>
+    </table>
+    <div class="form-actions">
+        <a th:href="@{/resume/write}" class="btn btn-primary">이력서 작성</a>
+        <a th:href="@{/apply/my}" class="btn">내 지원내역</a>
+    </div>
+</div>
+</body>
+</html>

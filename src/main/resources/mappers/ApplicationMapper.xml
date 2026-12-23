@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.headhunting.mapper.ApplicationMapper">
+
+	<insert id="insertApplication">
+		INSERT INTO APPLICATION(APPLY_ID, JOB_ID, RESUME_ID, MEMBER_ID)
+		VALUES(nextval('SEQ_APPLICATION'), #{jobId}, #{resumeId}, #{memberId})
+	</insert>
+
+	<select id="countByJobAndMember" resultType="int">
+		SELECT COUNT(*) FROM APPLICATION WHERE JOB_ID = #{jobId} AND MEMBER_ID = #{memberId}
+	</select>
+
+	<select id="countByJob" resultType="int">
+		SELECT COUNT(*) FROM APPLICATION WHERE JOB_ID = #{jobId}
+	</select>
+
+	<!-- 개인회원 : 내 지원 내역 -->
+	<select id="selectByMember" resultType="com.example.headhunting.dto.ApplicationDTO">
+		SELECT a.APPLY_ID, a.JOB_ID, a.RESUME_ID, a.STATUS,
+			   TO_CHAR(a.APPLIED_AT, 'YYYY-MM-DD') AS APPLIED_AT,
+			   j.TITLE AS JOB_TITLE, j.COMPANY_NAME,
+			   r.TITLE AS RESUME_TITLE
+		FROM APPLICATION a
+		JOIN JOB_POST j ON a.JOB_ID = j.JOB_ID
+		JOIN RESUME r ON a.RESUME_ID = r.RESUME_ID
+		WHERE a.MEMBER_ID = #{memberId}
+		ORDER BY a.APPLY_ID DESC
+	</select>
+
+	<!-- 기업회원 : 내 공고 + 지원자 수 -->
+	<select id="selectCompanyJobs" resultType="com.example.headhunting.dto.ApplicationDTO">
+		SELECT j.JOB_ID, j.TITLE AS JOB_TITLE,
+			   TO_CHAR(j.DEADLINE, 'YYYY-MM-DD') AS DEADLINE,
+			   COUNT(a.APPLY_ID) AS APPLY_COUNT
+		FROM JOB_POST j
+		LEFT JOIN APPLICATION a ON a.JOB_ID = j.JOB_ID
+		WHERE j.MEMBER_ID = #{memberId}
+		GROUP BY j.JOB_ID, j.TITLE, j.DEADLINE
+		ORDER BY j.JOB_ID DESC
+	</select>
+
+	<!-- 기업회원 : 공고 1개의 지원자 목록 -->
+	<select id="selectByJob" resultType="com.example.headhunting.dto.ApplicationDTO">
+		SELECT a.APPLY_ID, a.JOB_ID, a.RESUME_ID, a.MEMBER_ID, a.STATUS,
+			   TO_CHAR(a.APPLIED_AT, 'YYYY-MM-DD') AS APPLIED_AT,
+			   r.TITLE AS RESUME_TITLE,
+			   m.NAME AS APPLICANT_NAME, m.EMAIL AS APPLICANT_EMAIL, m.PHONE AS APPLICANT_PHONE
+		FROM APPLICATION a
+		JOIN RESUME r ON a.RESUME_ID = r.RESUME_ID
+		JOIN MEMBER m ON a.MEMBER_ID = m.MEMBER_ID
+		WHERE a.JOB_ID = #{jobId}
+		ORDER BY a.APPLY_ID DESC
+	</select>
+
+	<select id="selectById" resultType="com.example.headhunting.dto.ApplicationDTO">
+		SELECT a.APPLY_ID, a.JOB_ID, a.RESUME_ID, a.MEMBER_ID, a.STATUS,
+			   j.MEMBER_ID AS JOB_MEMBER_ID
+		FROM APPLICATION a
+		JOIN JOB_POST j ON a.JOB_ID = j.JOB_ID
+		WHERE a.APPLY_ID = #{applyId}
+	</select>
+
+	<update id="updateStatus">
+		UPDATE APPLICATION SET STATUS = #{status} WHERE APPLY_ID = #{applyId}
+	</update>
+
+	<delete id="deleteApplication">
+		DELETE FROM APPLICATION
+		 WHERE APPLY_ID = #{applyId} AND MEMBER_ID = #{memberId} AND STATUS = '지원완료'
+	</delete>
+
+	<select id="countByResume" resultType="int">
+		SELECT COUNT(*) FROM APPLICATION WHERE RESUME_ID = #{resumeId}
+	</select>
+
+	<select id="countByResumeAndCompany" resultType="int">
+		SELECT COUNT(*)
+		FROM APPLICATION a
+		JOIN JOB_POST j ON a.JOB_ID = j.JOB_ID
+		WHERE a.RESUME_ID = #{resumeId} AND j.MEMBER_ID = #{companyMemberId}
+	</select>
+</mapper>

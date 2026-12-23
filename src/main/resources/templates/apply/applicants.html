@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>지원자 목록</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>지원자 목록</h2>
+    <p style="margin-bottom:12px">공고 : <a th:href="@{/jobs/detail/{id}(id=${job.jobId})}"><b th:text="${job.title}"></b></a>
+       <span class="muted">(마감일 <span th:text="${job.deadline}"></span>)</span></p>
+    <div class="msg-box" th:if="${msg}" th:text="${msg}"></div>
+    <table class="data-table">
+        <thead>
+            <tr><th style="width:80px">이름</th><th>이메일</th><th style="width:120px">연락처</th><th>지원 이력서</th><th style="width:90px" class="center">지원일</th><th style="width:190px" class="center">상태</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="a : ${applicants}">
+                <td th:text="${a.applicantName}"></td>
+                <td th:text="${a.applicantEmail}"></td>
+                <td th:text="${a.applicantPhone}"></td>
+                <td><a th:href="@{/resume/detail/{id}(id=${a.resumeId})}" th:text="${a.resumeTitle}"></a></td>
+                <td class="center" th:text="${a.appliedAt}"></td>
+                <td class="center">
+                    <form th:action="@{/apply/status}" method="post" class="inline-form">
+                        <input type="hidden" name="applyId" th:value="${a.applyId}">
+                        <select name="status">
+                            <option th:each="s : ${statusList}" th:value="${s}" th:text="${s}" th:selected="${s == a.status}"></option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">변경</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(applicants)}"><td colspan="6" class="no-data">아직 지원자가 없습니다.</td></tr>
+        </tbody>
+    </table>
+    <div class="form-actions"><a th:href="@{/apply/manage}" class="btn">지원자 관리로</a></div>
+</div>
+</body>
+</html>

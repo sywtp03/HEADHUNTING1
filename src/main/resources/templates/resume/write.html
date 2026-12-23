@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>이력서 작성</title>
+    <link rel="icon" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/resume.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>이력서 작성</h2>
+    <div class="error-box" th:if="${error}" th:text="${error}"></div>
+    <form class="write-form" th:action="@{/resume/write}" method="post">
+        <div class="form-group">
+            <label for="title">제목</label>
+            <input type="text" id="title" name="title" maxlength="200" placeholder="이력서 제목" required th:value="${resume?.title}">
+        </div>
+        <div class="form-group">
+            <label for="desiredJob">희망 직무</label>
+            <input type="text" id="desiredJob" name="desiredJob" maxlength="100" placeholder="예) 웹 개발자" th:value="${resume?.desiredJob}">
+        </div>
+        <div class="form-group">
+            <label for="desiredSalary">희망 연봉</label>
+            <input type="text" id="desiredSalary" name="desiredSalary" maxlength="50" placeholder="예) 3,500만원" th:value="${resume?.desiredSalary}">
+        </div>
+        <div class="form-group">
+            <label for="intro">자기소개 <span class="muted" style="font-weight:normal">(최대 1300자)</span></label>
+            <textarea id="intro" name="intro" rows="12" maxlength="1300" placeholder="자기소개를 입력하세요" th:text="${resume?.intro}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="isPublic">공개 여부</label>
+            <select id="isPublic" name="isPublic">
+                <option value="Y" th:selected="${resume == null or resume.isPublic != 'N'}">공개 (기업회원이 볼 수 있음)</option>
+                <option value="N" th:selected="${resume != null and resume.isPublic == 'N'}">비공개</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">등록</button>
+            <a th:href="@{/resume/list}" class="btn">취소</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
