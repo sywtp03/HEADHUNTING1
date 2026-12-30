@@ -1,7 +1,3 @@
-
-<< **HEADHUNTING 최종 프로젝트 수정정리본**>>
-
-
 # HEADHUNTING
 
 ### 헤드헌팅 채용정보 및 커뮤니티 플랫폼
@@ -50,20 +46,87 @@ HEADHUNTING은 기업회원이 채용공고를 등록하고, 개인회원과 기
 
 ## 3. 개발 환경 및 기술 스택
 
-| 구분       | 기술                       |
-| -------- | ------------------------ |
-| Backend  | Java 21, Spring Boot MVC |
-| Database | Oracle 21c               |
-| SQL 연동   | MyBatis                  |
-| Frontend | Thymeleaf, HTML, CSS     |
-| 배포       | Docker, Render           |
-| 형상 관리    | GitHub                   |
+| 구분 | 기술 |
+|---|---|
+| Backend | Java 21, Spring Boot MVC |
+| Database | Oracle 21c |
+| SQL 연동 | MyBatis |
+| Frontend | Thymeleaf, HTML, CSS |
+| 배포 | Docker, Render |
+| 형상 관리 | GitHub |
 
 ### 개발 방식
 
 Spring Boot MVC 기반의 서버 사이드 렌더링(SSR) 방식으로 구현한다.
 
-Controller에서 사용자 요청을 처리하고, MyBatis를 통해 Oracle 데이터베이스와 연동한다. 처리 결과는 Thymeleaf 템플릿에 전달하여 웹 화면에 출력한다.
+Controller에서 사용자 요청을 처리하고, Service에서 비즈니스 로직을 수행하며, MyBatis Mapper를 통해 Oracle 데이터베이스와 연동한다. 처리 결과는 Thymeleaf 템플릿에 전달하여 웹 화면에 출력한다.
+
+### 프로젝트 구조 및 계층별 역할
+
+본 프로젝트는 Spring Boot MVC 기반의 계층형 아키텍처(Layered Architecture)로 구성하였다.
+
+각 계층의 역할을 분리하여 코드의 유지보수성과 재사용성을 높이고, 기능별 책임을 명확하게 구분하였다.
+
+#### 1) Controller 계층
+
+- 사용자로부터 전달받은 HTTP 요청을 처리한다.
+- 요청 URL에 따라 적절한 Service를 호출한다.
+- 처리 결과를 Model에 담아 Thymeleaf 화면에 전달한다.
+- 회원, 채용공고, 커뮤니티 등의 웹 요청을 담당한다.
+
+주요 클래스:
+- ApplicationController.java
+- CommunityController.java
+- HomeController.java
+- JobController.java
+- MemberController.java
+- ResumeController.java
+
+#### 2) Service 계층
+
+- 애플리케이션의 비즈니스 로직을 담당한다.
+- Controller에서 전달받은 요청을 바탕으로 필요한 작업을 수행한다.
+- Mapper를 호출하여 데이터베이스 작업을 처리한다.
+- 처리 결과를 Controller에 반환한다.
+
+주요 클래스:
+- ApplicationService.java
+- CommunityService.java
+- JobPostService.java
+- MemberService.java
+- ResumeService.java
+
+#### 3) Mapper 계층
+
+- MyBatis를 이용하여 데이터베이스와 연동한다.
+- SQL을 실행하여 데이터 조회, 등록, 수정 및 삭제를 수행한다.
+- 각 기능에 필요한 데이터베이스 작업을 담당한다.
+
+주요 클래스:
+- ApplicationMapper.java
+- CommunityMapper.java
+- JobPostMapper.java
+- MemberMapper.java
+- ResumeMapper.java
+
+#### 4) DTO 계층
+
+- 계층 간 데이터 전달을 위한 객체를 관리한다.
+- 회원 정보, 채용공고 정보, 커뮤니티 게시글 등 기능별 데이터를 객체 형태로 전달한다.
+- 데이터 전달 구조를 명확하게 하여 계층 간 결합도를 낮춘다.
+
+#### 계층별 요청 처리 흐름
+
+사용자 요청 → Controller → Service → Mapper → Database
+
+Database 처리 결과 → Mapper → Service → Controller → Thymeleaf View
+
+### 개발 방식의 특징
+
+- Controller, Service, Mapper의 역할을 분리하여 기능별 책임을 명확하게 구성
+- MyBatis를 이용한 SQL 기반 데이터베이스 연동
+- Thymeleaf를 이용한 서버 사이드 렌더링(SSR)
+- DTO를 이용한 계층 간 데이터 전달
 
 **최종 개발 범위에서 제외한 기술**
 
@@ -75,11 +138,11 @@ Controller에서 사용자 요청을 처리하고, MyBatis를 통해 Oracle 데�
 
 Oracle 21c를 사용하며 총 3개의 테이블로 구성한다.
 
-| 테이블       | 설명             | 시퀀스           |
-| --------- | -------------- | ------------- |
-| MEMBER    | 개인회원 및 기업회원 정보 | SEQ_MEMBER    |
-| JOB_POST  | 채용공고 정보        | SEQ_JOB_POST  |
-| COMMUNITY | 커뮤니티 게시글       | SEQ_COMMUNITY |
+| 테이블 | 설명 | 시퀀스 |
+|---|---|---|
+| MEMBER | 개인회원 및 기업회원 정보 | SEQ_MEMBER |
+| JOB_POST | 채용공고 정보 | SEQ_JOB_POST |
+| COMMUNITY | 커뮤니티 게시글 | SEQ_COMMUNITY |
 
 ### MEMBER
 
@@ -140,18 +203,18 @@ Oracle 21c를 사용하며 총 3개의 테이블로 구성한다.
 
 총 10개의 화면으로 구성한다.
 
-| 번호 | 화면      | URL                      |
-| -- | ------- | ------------------------ |
-| 1  | 메인      | `/`                      |
-| 2  | 채용공고 상세 | `/jobs/detail/{id}`      |
-| 3  | 채용공고 등록 | `/jobs/write`            |
-| 4  | 채용공고 수정 | `/jobs/edit/{id}`        |
-| 5  | 커뮤니티 목록 | `/community/list`        |
-| 6  | 커뮤니티 상세 | `/community/detail/{id}` |
-| 7  | 커뮤니티 작성 | `/community/write`       |
-| 8  | 커뮤니티 수정 | `/community/edit/{id}`   |
-| 9  | 로그인     | `/members/login`         |
-| 10 | 회원가입    | `/members/join`          |
+| 번호 | 화면 | URL |
+|---|---|---|
+| 1 | 메인 | `/` |
+| 2 | 채용공고 상세 | `/jobs/detail/{id}` |
+| 3 | 채용공고 등록 | `/jobs/write` |
+| 4 | 채용공고 수정 | `/jobs/edit/{id}` |
+| 5 | 커뮤니티 목록 | `/community/list` |
+| 6 | 커뮤니티 상세 | `/community/detail/{id}` |
+| 7 | 커뮤니티 작성 | `/community/write` |
+| 8 | 커뮤니티 수정 | `/community/edit/{id}` |
+| 9 | 로그인 | `/members/login` |
+| 10 | 회원가입 | `/members/join` |
 
 공통 스타일은 CSS 파일에서 관리하고 각 화면은 Thymeleaf 템플릿으로 구성한다.
 
@@ -171,9 +234,9 @@ Oracle 21c를 사용하며 총 3개의 테이블로 구성한다.
 - Render와 GitHub 연동
 - 배포 환경에서 웹 애플리케이션 실행 및 접속 확인
 
-배포 주소: [https://headhunting1-1.onrender.com](https://headhunting1-1.onrender.com)
+배포 주소: https://headhunting1-1.onrender.com
 
-GitHub 저장소: [https://github.com/sywtp03/test0](https://github.com/sywtp03/test0)
+GitHub 저장소: https://github.com/sywtp03/HEADHUNTING1
 
 ## 8. 테스트 및 개선
 
@@ -194,6 +257,8 @@ GitHub 저장소: [https://github.com/sywtp03/test0](https://github.com/sywtp03/
 
 데이터 추가 후 목록, 검색, 상세 조회, 수정, 삭제 기능이 여러 게시글에서도 정상적으로 작동하는지 확인한다.
 
+또한 프로젝트 구조에 대한 이해도를 높이기 위해 Controller, Service, Mapper 및 DTO의 역할과 계층별 데이터 처리 흐름을 README에 추가하였다.
+
 ## 9. 향후 개발 계획
 
 멘토 피드백을 반영하여 일반 회원의 구직 기능을 확장할 계획이다.
@@ -212,4 +277,4 @@ GitHub 저장소: [https://github.com/sywtp03/test0](https://github.com/sywtp03/
 
 또한 Thymeleaf 기반 화면 구성, 회원 세션 관리, 권한별 접근 제어, GitHub 형상 관리 및 Docker·Render 배포 과정을 경험하였다.
 
-
+아울러 Controller, Service, Mapper, DTO로 구성된 계층형 아키텍처를 적용하여 각 계층의 역할과 데이터 처리 흐름을 이해하였다.
